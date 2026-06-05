@@ -238,7 +238,7 @@ export function DifferentiatorStrip() {
     <section className="landing-section">
       <div className="glass-panel landing-diff">
         <h2 style={{ fontSize: 28, marginBottom: 24, textAlign: 'center' }}>
-          Not another tipping app. We&apos;re building LiveFi on {BRAND} — vault-backed, live-native, yours from day one.
+          Why we&apos;re different
         </h2>
         <div className="landing-diff-grid">
           {[
