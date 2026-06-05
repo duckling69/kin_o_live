@@ -264,7 +264,13 @@ export function DifferentiatorStrip() {
   );
 }
 
-export function FinalCTA({ onStart }: { onStart: () => void }) {
+export function FinalCTA({
+  onStart,
+  isWhitelisted,
+}: {
+  onStart: () => void;
+  isWhitelisted?: boolean;
+}) {
   return (
     <section className="landing-section landing-cta-final">
       <motion.div
@@ -274,14 +280,26 @@ export function FinalCTA({ onStart }: { onStart: () => void }) {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
       >
-        <h2 style={{ fontSize: 36, marginBottom: 16 }}>Whitelist — 150 spots</h2>
-        <p style={{ color: 'var(--text-muted)', marginBottom: 28, fontSize: 16 }}>
-          Sign in with X, Google, or email to reserve your spot.
-        </p>
+        <h2 style={{ fontSize: 36, marginBottom: 28 }}>Whitelist — 150 spots</h2>
         <div style={{ display: 'flex', gap: 16, justifyContent: 'center', flexWrap: 'wrap' }}>
-          <button type="button" className="btn btn-primary" style={{ padding: '16px 36px', fontSize: 17 }} onClick={onStart}>
-            Join whitelist
-          </button>
+          {isWhitelisted ? (
+            <a
+              href="#whitelist"
+              className="btn btn-outline"
+              style={{ padding: '16px 36px', fontSize: 17, textDecoration: 'none' }}
+            >
+              Whitelisted ✓
+            </a>
+          ) : (
+            <button
+              type="button"
+              className="btn btn-primary"
+              style={{ padding: '16px 36px', fontSize: 17 }}
+              onClick={onStart}
+            >
+              Join whitelist
+            </button>
+          )}
           {!LANDING_ONLY && (
             <Link href="/live" className="btn btn-outline" style={{ padding: '16px 36px', fontSize: 17 }}>
               Enter app

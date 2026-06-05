@@ -127,12 +127,12 @@ export default function LandingPage() {
         </nav>
         <div style={{ display: 'flex', gap: 12 }}>
           {isAuthenticated ? (
-            <a href="#whitelist" className="btn btn-primary">
-              Join whitelist
+            <a href="#whitelist" className="btn btn-outline">
+              Whitelisted ✓
             </a>
           ) : (
             <button type="button" className="btn btn-primary" onClick={startFree}>
-              Sign in
+              Join whitelist
             </button>
           )}
         </div>
@@ -164,18 +164,30 @@ export default function LandingPage() {
               <span className="mono" style={{ color: 'var(--accent-green)' }}>20%</span> to vault · vested until graduation
             </p>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14 }}>
-              <button type="button" className="btn btn-primary" style={{ fontSize: 17, padding: '16px 32px' }} onClick={startFree}>
-                Join whitelist
-              </button>
+              {isAuthenticated ? (
+                <a
+                  href="#whitelist"
+                  className="btn btn-outline"
+                  style={{ fontSize: 17, padding: '16px 32px', textDecoration: 'none' }}
+                >
+                  Whitelisted ✓
+                </a>
+              ) : (
+                <button
+                  type="button"
+                  className="btn btn-primary"
+                  style={{ fontSize: 17, padding: '16px 32px' }}
+                  onClick={startFree}
+                >
+                  Join whitelist
+                </button>
+              )}
               {!LANDING_ONLY && (
                 <Link href="/live" className="btn btn-outline" style={{ fontSize: 17, padding: '16px 32px' }}>
                   Explore live
                 </Link>
               )}
             </div>
-            <p style={{ fontSize: 13, color: 'var(--text-muted)', marginTop: 16 }}>
-              Sign in with X, Google, or email — no wallet required.
-            </p>
           </motion.div>
           <motion.div
             className="span-4"
@@ -233,13 +245,11 @@ export default function LandingPage() {
       <PostGradFeatures />
       <DifferentiatorStrip />
 
-      <section className="landing-section" style={{ paddingTop: 40, paddingBottom: 100 }}>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 48, justifyContent: 'center', alignItems: 'flex-start' }}>
-          <WhitelistSignup />
-        </div>
+      <section className="landing-section landing-whitelist-section">
+        <WhitelistSignup />
       </section>
 
-      <FinalCTA onStart={startFree} />
+      <FinalCTA onStart={startFree} isWhitelisted={isAuthenticated} />
 
       <footer className="landing-footer">
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, justifyContent: 'center', marginBottom: 12 }}>
@@ -249,7 +259,7 @@ export default function LandingPage() {
         <p style={{ color: 'var(--text-muted)', fontSize: 14, margin: '0 0 20px' }}>
           Don&apos;t just tip, invest. Own a piece of the creators you back early.{' '}
           <a href="#whitelist" style={{ color: 'var(--accent-green)', fontWeight: 600 }}>
-            Join whitelist
+            {isAuthenticated ? "You're whitelisted" : 'Join whitelist'}
           </a>
         </p>
         <div className="landing-footer-socials">

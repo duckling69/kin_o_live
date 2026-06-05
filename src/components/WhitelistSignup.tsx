@@ -8,21 +8,16 @@ export default function WhitelistSignup() {
   const { authenticated, login, ready } = usePrivy();
 
   return (
-    <div id="whitelist" className="glass-panel" style={{ padding: 40, maxWidth: 520, width: '100%' }}>
-      <h4 style={{ fontSize: 22, margin: '0 0 12px' }}>Whitelist — 150 spots</h4>
-      <p style={{ fontSize: 14, color: 'var(--text-muted)', marginBottom: 24, lineHeight: 1.55 }}>
-        Sign in with X, Google, or email to lock in your spot. No wallet needed.
-      </p>
+    <div id="whitelist" className="glass-panel whitelist-panel">
+      <h4 className="whitelist-panel-title">Whitelist — 150 spots</h4>
 
       {authenticated ? (
-        <div style={{ textAlign: 'center' }}>
-          <p style={{ color: 'var(--accent-green)', fontWeight: 700, fontSize: 16, marginBottom: 8 }}>
-            You&apos;re on the whitelist
-          </p>
-          <p style={{ fontSize: 14, color: 'var(--text-muted)', marginBottom: 20, lineHeight: 1.5 }}>
+        <>
+          <p className="whitelist-panel-status">You&apos;re on the whitelist</p>
+          <p className="whitelist-panel-sub">
             Your spot is reserved. Follow us on X and join Telegram so you don&apos;t miss launch.
           </p>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+          <div className="whitelist-panel-actions">
             <a
               href={KIN_O_TWITTER_URL}
               target="_blank"
@@ -42,17 +37,19 @@ export default function WhitelistSignup() {
               Join Telegram
             </a>
           </div>
-        </div>
+        </>
       ) : (
-        <button
-          type="button"
-          className="btn btn-primary"
-          style={{ width: '100%' }}
-          disabled={!ready}
-          onClick={() => login()}
-        >
-          {ready ? 'Join whitelist' : 'Loading…'}
-        </button>
+        <div className="whitelist-panel-actions">
+          <button
+            type="button"
+            className="btn btn-primary"
+            style={{ width: '100%' }}
+            disabled={!ready}
+            onClick={() => login()}
+          >
+            {ready ? 'Join whitelist' : 'Loading…'}
+          </button>
+        </div>
       )}
     </div>
   );
