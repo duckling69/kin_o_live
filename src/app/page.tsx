@@ -9,6 +9,7 @@ import WhitelistSignup from '../components/WhitelistSignup';
 import VaultProgress from '../components/VaultProgress';
 import { LANDING_ONLY } from '../lib/config';
 import { BRAND, BRAND_LIVE } from '../lib/brand';
+import { KIN_O_TELEGRAM_URL, KIN_O_TWITTER_URL } from '../lib/links';
 
 import {
   ProblemStrip,
@@ -245,12 +246,29 @@ export default function LandingPage() {
           <BrandLogo size={28} />
           <span style={{ fontWeight: 800 }}>{BRAND_LIVE}</span>
         </div>
-        <p style={{ color: 'var(--text-muted)', fontSize: 14, margin: 0 }}>
+        <p style={{ color: 'var(--text-muted)', fontSize: 14, margin: '0 0 20px' }}>
           Don&apos;t just tip, invest. Own a piece of the creators you back early.{' '}
           <a href="#whitelist" style={{ color: 'var(--accent-green)', fontWeight: 600 }}>
             Join whitelist
           </a>
         </p>
+        <div className="landing-footer-socials">
+          <a href={KIN_O_TWITTER_URL} target="_blank" rel="noopener noreferrer">
+            X
+          </a>
+          <span className="landing-footer-socials-divider" aria-hidden="true">
+            ·
+          </span>
+          <a href={KIN_O_TWITTER_URL} target="_blank" rel="noopener noreferrer">
+            Twitter
+          </a>
+          <span className="landing-footer-socials-divider" aria-hidden="true">
+            ·
+          </span>
+          <a href={KIN_O_TELEGRAM_URL} target="_blank" rel="noopener noreferrer">
+            Telegram
+          </a>
+        </div>
       </footer>
     </div>
   );

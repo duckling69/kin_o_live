@@ -102,6 +102,34 @@ body {
   z-index: 10;
 }
 
+.landing-footer-socials {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 4px;
+}
+
+.landing-footer-socials a {
+  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 6px 12px;
+  border-radius: 8px;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.landing-footer-socials a:hover {
+  color: var(--accent-green);
+  background: rgba(204, 255, 0, 0.08);
+}
+
+.landing-footer-socials-divider {
+  color: rgba(255, 255, 255, 0.2);
+  user-select: none;
+}
+
 @media (max-width: 900px) {
   .landing-nav {
     flex-wrap: wrap;
