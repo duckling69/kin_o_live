@@ -174,7 +174,7 @@ export default function LandingPage() {
               )}
             </div>
             <p style={{ fontSize: 13, color: 'var(--text-muted)', marginTop: 16 }}>
-              Sign in with Google or email — no wallet required.
+              Sign in with X, Google, or email — no wallet required.
             </p>
           </motion.div>
           <motion.div
@@ -255,12 +255,6 @@ export default function LandingPage() {
         <div className="landing-footer-socials">
           <a href={KIN_O_TWITTER_URL} target="_blank" rel="noopener noreferrer">
             X
-          </a>
-          <span className="landing-footer-socials-divider" aria-hidden="true">
-            ·
-          </span>
-          <a href={KIN_O_TWITTER_URL} target="_blank" rel="noopener noreferrer">
-            Twitter
           </a>
           <span className="landing-footer-socials-divider" aria-hidden="true">
             ·

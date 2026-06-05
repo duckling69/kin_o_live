@@ -7,7 +7,7 @@ import { WhitelistAuthModal } from './WhitelistAuthModal';
 
 /**
  * Client-side provider tree.
- * Auth: email + Google only (no external wallet login).
+ * Auth: email, Google, and X (Twitter OAuth) — no wallet login.
  */
 export function Providers({ children }: { children: React.ReactNode }) {
   const appId = process.env.NEXT_PUBLIC_PRIVY_APP_ID;
@@ -19,7 +19,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
     <PrivyProvider
       appId={appId || 'missing-privy-app-id'}
       config={{
-        loginMethods: ['email', 'google'],
+        loginMethods: ['email', 'google', 'twitter'],
         appearance: {
           theme: 'dark',
           accentColor: '#CCFF00',

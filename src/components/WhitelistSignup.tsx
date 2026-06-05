@@ -11,7 +11,7 @@ export default function WhitelistSignup() {
     <div id="whitelist" className="glass-panel" style={{ padding: 40, maxWidth: 520, width: '100%' }}>
       <h4 style={{ fontSize: 22, margin: '0 0 12px' }}>Whitelist — 150 spots</h4>
       <p style={{ fontSize: 14, color: 'var(--text-muted)', marginBottom: 24, lineHeight: 1.55 }}>
-        Sign in with Google or email to lock in your spot. No wallet needed.
+        Sign in with X, Google, or email to lock in your spot. No wallet needed.
       </p>
 
       {authenticated ? (

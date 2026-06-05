@@ -276,7 +276,7 @@ export function FinalCTA({ onStart }: { onStart: () => void }) {
       >
         <h2 style={{ fontSize: 36, marginBottom: 16 }}>Whitelist — 150 spots</h2>
         <p style={{ color: 'var(--text-muted)', marginBottom: 28, fontSize: 16 }}>
-          Sign in with Google or email to reserve your spot.
+          Sign in with X, Google, or email to reserve your spot.
         </p>
         <div style={{ display: 'flex', gap: 16, justifyContent: 'center', flexWrap: 'wrap' }}>
           <button type="button" className="btn btn-primary" style={{ padding: '16px 36px', fontSize: 17 }} onClick={onStart}>
