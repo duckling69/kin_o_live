@@ -3,7 +3,7 @@
 function req(name: string, fallback?: string): string {
   const v = process.env[name] ?? fallback;
   if (!v && typeof window !== 'undefined') {
-    console.warn(`[KINO] Missing env ${name}`);
+    console.warn(`[kin-o] Missing env ${name}`);
   }
   return v || fallback || '';
 }

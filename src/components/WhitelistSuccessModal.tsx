@@ -2,7 +2,7 @@
 
 import React, { useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { KINO_TELEGRAM_URL, KINO_TWITTER_URL } from '../lib/links';
+import { KIN_O_TELEGRAM_URL, KIN_O_TWITTER_URL } from '../lib/links';
 
 export function WhitelistSuccessModal({
   open,
@@ -83,7 +83,7 @@ export function WhitelistSuccessModal({
             </p>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
               <a
-                href={KINO_TWITTER_URL}
+                href={KIN_O_TWITTER_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn btn-primary"
@@ -92,7 +92,7 @@ export function WhitelistSuccessModal({
                 Follow on X
               </a>
               <a
-                href={KINO_TELEGRAM_URL}
+                href={KIN_O_TELEGRAM_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn btn-outline"

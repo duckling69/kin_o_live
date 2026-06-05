@@ -159,7 +159,7 @@ function SupportPanel({
           <div style={{ padding: 16, background: 'rgba(255, 215, 0, 0.1)', border: '1px solid rgba(255, 215, 0, 0.3)', borderRadius: 12, textAlign: 'center' }}>
             <h4 style={{ color: '#FFD700', margin: 0, fontSize: 16 }}>Graduated</h4>
             <p style={{ color: 'var(--text-muted)', fontSize: 13, marginTop: 8 }}>
-              Vault unlocked. Trade ${creator.symbol} inside KINO — positions stay private.
+              Vault unlocked. Trade ${creator.symbol} inside kin-o — positions stay private.
             </p>
             {creator.priceEth !== '—' && (
               <p className="mono" style={{ marginTop: 12, color: 'var(--accent-green)', fontSize: 18 }}>
@@ -370,7 +370,7 @@ function LivePageInner() {
             <div style={{ width: 28, height: 28, background: 'var(--accent-green)', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', position: 'relative' }}>
               <div style={{ width: 12, height: 12, border: '2px solid #000', borderRadius: '50%' }} />
             </div>
-            <span style={{ fontSize: 24, fontWeight: 900, color: '#fff', letterSpacing: '-0.04em' }}>KINO</span>
+            <span style={{ fontSize: 24, fontWeight: 900, color: '#fff', letterSpacing: '-0.04em' }}>kin-o</span>
           </Link>
         </div>
         

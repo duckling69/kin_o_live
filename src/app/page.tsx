@@ -8,6 +8,7 @@ import { useKino } from '../components/KinoProvider';
 import WhitelistSignup from '../components/WhitelistSignup';
 import VaultProgress from '../components/VaultProgress';
 import { LANDING_ONLY } from '../lib/config';
+import { BRAND, BRAND_LIVE } from '../lib/brand';
 
 import {
   ProblemStrip,
@@ -83,11 +84,11 @@ function VaultPreview() {
   );
 }
 
-function KinoLogo({ size = 36 }: { size?: number }) {
+function BrandLogo({ size = 36 }: { size?: number }) {
   return (
     <Image
       src="/logo.png"
-      alt="KINO"
+      alt={BRAND}
       width={size}
       height={size}
       style={{ borderRadius: '50%', flexShrink: 0, objectFit: 'cover' }}
@@ -114,8 +115,8 @@ export default function LandingPage() {
         className="landing-nav"
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-          <KinoLogo />
-          <span style={{ fontSize: 22, fontWeight: 800, color: '#fff', letterSpacing: '-0.03em' }}>KINO.LIVE</span>
+          <BrandLogo />
+          <span style={{ fontSize: 22, fontWeight: 800, color: '#fff', letterSpacing: '-0.03em' }}>{BRAND_LIVE}</span>
         </div>
         <nav className="landing-nav-links">
           <a href="#vault">Vault</a>
@@ -153,7 +154,7 @@ export default function LandingPage() {
               <span style={{ color: 'var(--accent-green)' }}>Back live talent early.</span>
             </h1>
             <p style={{ fontSize: 'clamp(17px, 2vw, 21px)', color: 'var(--text-muted)', maxWidth: 580, marginBottom: 12, lineHeight: 1.55 }}>
-              KINO is a live streaming platform where your support fills a creator&apos;s vault — locked until they graduate.
+              {BRAND} is a live streaming platform where your support fills a creator&apos;s vault — locked until they graduate.
               Early believers can <strong style={{ color: 'var(--accent-green)' }}>10×</strong> when a channel graduates.
               Balances stay private; vault bars move in 10% steps.
             </p>
@@ -216,7 +217,7 @@ export default function LandingPage() {
           <motion.div variants={fadeUp} className="span-4 glass-panel" style={{ padding: 36 }}>
             <h3 style={{ fontSize: 22, marginBottom: 12 }}>On-platform only</h3>
             <p style={{ color: 'var(--text-muted)', lineHeight: 1.6, margin: 0 }}>
-              Pre-graduation shares cannot leave KINO. After graduation, trade inside the app — not a free-for-all export.
+              Pre-graduation shares cannot leave {BRAND}. After graduation, trade inside the app — not a free-for-all export.
             </p>
           </motion.div>
         </motion.div>
@@ -241,8 +242,8 @@ export default function LandingPage() {
 
       <footer className="landing-footer">
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, justifyContent: 'center', marginBottom: 12 }}>
-          <KinoLogo size={28} />
-          <span style={{ fontWeight: 800 }}>KINO.LIVE</span>
+          <BrandLogo size={28} />
+          <span style={{ fontWeight: 800 }}>{BRAND_LIVE}</span>
         </div>
         <p style={{ color: 'var(--text-muted)', fontSize: 14, margin: 0 }}>
           Don&apos;t just tip, invest. Own a piece of the creators you back early.{' '}

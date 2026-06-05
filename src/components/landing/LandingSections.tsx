@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { motion } from 'framer-motion';
 import VaultProgress from '../VaultProgress';
 import { LANDING_ONLY } from '../../lib/config';
+import { BRAND } from '../../lib/brand';
 
 const fadeUp = {
   hidden: { opacity: 0, y: 32 },
@@ -55,7 +56,7 @@ export function VaultMechanics() {
         <span className="landing-eyebrow">Core mechanic</span>
         <h2>The Vault — not a memecoin launch pad</h2>
         <p>
-          Liquidity stays locked on KINO until a creator graduates. No external transfers pre-graduation.
+          Liquidity stays locked on {BRAND} until a creator graduates. No external transfers pre-graduation.
           You see momentum in 10% steps — not wallet balances or curve math.
         </p>
       </div>
@@ -241,9 +242,9 @@ export function DifferentiatorStrip() {
         </h2>
         <div className="landing-diff-grid">
           {[
-            ['Tipping apps', 'Money disappears', 'KINO', 'Vault + vested upside'],
-            ['Social tokens', 'Instant trade & dump', 'KINO', 'Locked until graduation'],
-            ['Brand middlemen', '60-day invoices', 'KINO', 'Bind settles live'],
+            ['Tipping apps', 'Money disappears', BRAND, 'Vault + vested upside'],
+            ['Social tokens', 'Instant trade & dump', BRAND, 'Locked until graduation'],
+            ['Brand middlemen', '60-day invoices', BRAND, 'Bind settles live'],
           ].map(([a, b, c, d]) => (
             <div key={a} className="landing-diff-row">
               <div>

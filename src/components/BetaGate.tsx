@@ -161,7 +161,7 @@ export default function BetaGate({ children }: Props) {
       <div className="glass-panel beta-gate-panel">
         <h2>Private Beta</h2>
         <p>
-          KINO is invite-only. Sign in with Google or email, then enter your waitlist invite code.
+          kin-o is invite-only. Sign in with Google or email, then enter your waitlist invite code.
           Early vault backers can see implied upside as creators graduate.
         </p>
 

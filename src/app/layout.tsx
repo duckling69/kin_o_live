@@ -6,7 +6,7 @@ import './globals.css';
 import './kino.css';
 
 export const metadata: Metadata = {
-  title: "KINO.LIVE — Don't just tip. Invest in live talent.",
+  title: "kin-o.live — Don't just tip. Invest in live talent.",
   description:
     "Live streaming where fans back creators early. Tips fill the vault (80/20 split), tokens vest until graduation, then unlock gated streams and in-app trading.",
   icons: { icon: '/logo.png', apple: '/logo.png' },

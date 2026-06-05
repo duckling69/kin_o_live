@@ -12,7 +12,7 @@ import { WhitelistAuthModal } from './WhitelistAuthModal';
 export function Providers({ children }: { children: React.ReactNode }) {
   const appId = process.env.NEXT_PUBLIC_PRIVY_APP_ID;
   if (!appId) {
-    console.warn('[KINO] NEXT_PUBLIC_PRIVY_APP_ID is not set');
+    console.warn('[kin-o] NEXT_PUBLIC_PRIVY_APP_ID is not set');
   }
 
   return (
