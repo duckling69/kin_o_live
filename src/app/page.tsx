@@ -1,89 +1,25 @@
 "use client";
 
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion, type Variants } from 'framer-motion';
 import { useKino } from '../components/KinoProvider';
+import DemoFlow from '../components/landing/DemoFlow';
 import WhitelistSignup from '../components/WhitelistSignup';
-import VaultProgress from '../components/VaultProgress';
 import { LANDING_ONLY } from '../lib/config';
 import { BRAND, BRAND_LIVE } from '../lib/brand';
 import { KIN_O_TELEGRAM_URL, KIN_O_TWITTER_URL } from '../lib/links';
+import './landing.css';
 
-import {
-  ProblemStrip,
-  VaultMechanics,
-  AudienceSplit,
-  BindAgentSection,
-  PostGradFeatures,
-  DifferentiatorStrip,
-  FinalCTA,
-} from '../components/landing/LandingSections';
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 40 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] } },
+const fadeUp: Variants = {
+  hidden: { opacity: 0, y: 32 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] } },
 };
-
-const staggerContainer = {
+const stagger: Variants = {
   hidden: { opacity: 0 },
-  visible: { opacity: 1, transition: { staggerChildren: 0.1 } },
+  visible: { opacity: 1, transition: { staggerChildren: 0.08 } },
 };
-
-function VaultPreview() {
-  const [vaultEth, setVaultEth] = useState(0.42);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setVaultEth((v) => (v + 0.08 > 4.2 ? 0.42 : v + 0.08));
-    }, 2200);
-    return () => clearInterval(interval);
-  }, []);
-
-  return (
-    <div
-      className="glass-panel"
-      style={{
-        position: 'relative',
-        width: '100%',
-        height: 420,
-        overflow: 'hidden',
-        padding: 24,
-        display: 'flex',
-        flexDirection: 'column',
-        justifyContent: 'flex-end',
-      }}
-    >
-      <motion.div
-        animate={{ scale: [1, 1.05, 1] }}
-        transition={{ duration: 10, repeat: Infinity, ease: 'linear' }}
-        style={{
-          position: 'absolute',
-          inset: 0,
-          background:
-            'url("https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80") center/cover',
-          opacity: 0.35,
-          filter: 'grayscale(40%)',
-        }}
-      />
-      <div
-        style={{
-          position: 'absolute',
-          inset: 0,
-          background: 'linear-gradient(to top, rgba(10,10,10,1) 0%, rgba(10,10,10,0.2) 100%)',
-        }}
-      />
-      <div style={{ position: 'relative', zIndex: 10 }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
-          <div className="live-badge">LIVE</div>
-          <span className="mono" style={{ fontSize: 11, color: 'var(--text-muted)' }}>Curve hidden · vault public</span>
-        </div>
-        <VaultProgress vaultEth={vaultEth} supplyWhole={95000} size="md" />
-      </div>
-    </div>
-  );
-}
 
 function BrandLogo({ size = 36 }: { size?: number }) {
   return (
@@ -98,180 +34,287 @@ function BrandLogo({ size = 36 }: { size?: number }) {
   );
 }
 
-export default function LandingPage() {
-  const { login, isAuthenticated } = useKino();
-  const { scrollY } = useScroll();
-  const heroY = useTransform(scrollY, [0, 500], [0, 80]);
-  const opacity = useTransform(scrollY, [0, 300], [1, 0]);
-  const startFree = () => login();
-
+/* ─── FEATURES ──────────────────────────────────────────────── */
+function Features() {
+  const items = [
+    { icon: '📡', title: 'Live-first', desc: 'Built for real-time streams — chat, gifts, vault momentum, and sponsor overlays while the show is on.' },
+    { icon: '🔒', title: 'Privacy by design', desc: 'Holdings and curve math stay hidden. You see vault milestones only — enough FOMO, zero doxxing.' },
+    { icon: '⚡', title: 'Instant 50/50 split', desc: 'Every tip transparently splits: 50% to creator now, 50% to vault. No hidden platform take.' },
+    { icon: '🎓', title: 'Graduation unlocks', desc: 'Vault hits threshold → transfers enable, gated streams unlock, in-app trading begins.' },
+    { icon: '🤖', title: 'Bind Agent', desc: 'AI-powered sponsorship engine matches brands to streamers live, verifies proof, settles on Sepolia.' },
+    { icon: '🏦', title: 'On-platform only', desc: 'Pre-graduation tokens can\'t leave. After graduation, trade inside the app — not a free-for-all export.' },
+  ];
   return (
-    <div className="kino-page">
-      <div className="film-grain" />
-
-      <motion.header
-        initial={{ y: -100 }}
-        animate={{ y: 0 }}
-        transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-        className="landing-nav"
+    <section className="l-features" id="features">
+      <div className="l-features-header">
+        <span className="l-label">Platform pillars</span>
+        <h2>Everything a live creator needs</h2>
+        <p>Stream, earn, grow — with transparent economics and live brand deals.</p>
+      </div>
+      <motion.div
+        className="l-features-grid"
+        variants={stagger}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: '-60px' }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-          <BrandLogo />
-          <span style={{ fontSize: 22, fontWeight: 800, color: '#fff', letterSpacing: '-0.03em' }}>{BRAND_LIVE}</span>
+        {items.map((item) => (
+          <motion.div key={item.title} className="l-feature-card" variants={fadeUp}>
+            <div className="l-feature-icon">{item.icon}</div>
+            <h3>{item.title}</h3>
+            <p>{item.desc}</p>
+          </motion.div>
+        ))}
+      </motion.div>
+    </section>
+  );
+}
+
+/* ─── COMPARISON TABLE ──────────────────────────────────────── */
+function ComparisonTable() {
+  const rows = [
+    ['Fan upside from tips', 'None', 'Vault + vested returns'],
+    ['Tip transparency', 'Opaque platform cut', '50/50 on-chain split'],
+    ['Brand deals', 'Weeks, off-platform', 'Live AI match & settle'],
+    ['Token trading', 'Instant dump', 'Locked until graduation'],
+    ['Identity', 'Platform-owned', 'Privy wallet + token'],
+  ];
+  return (
+    <section className="l-compare" id="compare">
+      <div className="l-compare-header">
+        <span className="l-label">Why switch</span>
+        <h2>Not another tipping app</h2>
+      </div>
+      <motion.div
+        className="l-compare-table"
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.6 }}
+      >
+        <div className="l-compare-row l-compare-row--head">
+          <div className="l-compare-cell l-compare-cell--head">Feature</div>
+          <div className="l-compare-cell l-compare-cell--head">Kick / Twitch</div>
+          <div className="l-compare-cell l-compare-cell--head">{BRAND}</div>
         </div>
-        <nav className="landing-nav-links">
-          <a href="#vault">Vault</a>
-          <a href="#bind">Bind Agent</a>
-          <a href="#whitelist">Whitelist</a>
-          {!LANDING_ONLY && <Link href="/live">Discover</Link>}
-        </nav>
-        <div style={{ display: 'flex', gap: 12 }}>
-          {isAuthenticated ? (
-            <a href="#whitelist" className="btn btn-outline">
+        {rows.map(([feature, old, kino]) => (
+          <div key={feature} className="l-compare-row">
+            <div className="l-compare-cell l-compare-cell--feature">{feature}</div>
+            <div className="l-compare-cell">{old}</div>
+            <div className="l-compare-cell l-compare-cell--kino">{kino}</div>
+          </div>
+        ))}
+      </motion.div>
+    </section>
+  );
+}
+
+/* ─── AUDIENCE SPLIT ────────────────────────────────────────── */
+function AudienceSplit() {
+  return (
+    <section className="l-audience">
+      <div className="l-audience-header">
+        <span className="l-label">Built for both sides</span>
+        <h2>Fans and creators win together</h2>
+      </div>
+      <motion.div
+        className="l-audience-grid"
+        variants={stagger}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: '-60px' }}
+      >
+        <motion.div className="l-audience-card" variants={fadeUp}>
+          <h3>For fans</h3>
+          <ul className="l-audience-list">
+            <li>Back talent at 200 viewers, not 2M — real early-backer upside</li>
+            <li>Holdings stay private; public bars show vault momentum only</li>
+            <li>After graduation: gated streams, chat priority, in-app trade</li>
+            <li>No wallet required to watch — sign up with Google or email</li>
+          </ul>
+        </motion.div>
+        <motion.div className="l-audience-card" variants={fadeUp}>
+          <h3>For creators</h3>
+          <ul className="l-audience-list">
+            <li>50% of tips paid out instantly — 50% compounds your channel vault</li>
+            <li>Graduation unlocks pro dashboard + public/private stream switch</li>
+            <li>Bind Agent negotiates brand deals live, verifies proof, settles on Sepolia</li>
+            <li>Post-grad: token-gated streams, trading readiness, revenue windows</li>
+          </ul>
+        </motion.div>
+      </motion.div>
+    </section>
+  );
+}
+
+/* ─── FINAL CTA ─────────────────────────────────────────────── */
+function FinalCTA({ onStart, isWhitelisted }: { onStart: () => void; isWhitelisted?: boolean }) {
+  return (
+    <section className="l-cta">
+      <div className="l-cta-glow" />
+      <motion.div
+        className="l-cta-content"
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.6 }}
+      >
+        <h2>150 whitelist spots</h2>
+        <p>
+          Early supporters get first access to the live beta, vault positions, and graduation upside.
+          Don&apos;t miss the window.
+        </p>
+        <div className="l-cta-actions">
+          {isWhitelisted ? (
+            <a href="#whitelist" className="l-btn-outline" style={{ textDecoration: 'none' }}>
               Whitelisted ✓
             </a>
           ) : (
-            <button type="button" className="btn btn-primary" onClick={startFree}>
+            <button type="button" className="l-btn-primary" onClick={onStart}>
               Join whitelist
             </button>
           )}
+          {!LANDING_ONLY && (
+            <Link href="/live" className="l-btn-outline">
+              Enter app
+            </Link>
+          )}
         </div>
+      </motion.div>
+    </section>
+  );
+}
+
+/* ─── MAIN LANDING PAGE ─────────────────────────────────────── */
+export default function LandingPage() {
+  const { login, isAuthenticated } = useKino();
+  const startFree = () => login();
+
+  return (
+    <div className="landing-root">
+      {/* ── Navbar ───────────────────────────────────────────── */}
+      <motion.header
+        className="l-nav"
+        initial={{ y: -80 }}
+        animate={{ y: 0 }}
+        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+      >
+        <div className="l-nav-brand">
+          <BrandLogo />
+          <span>{BRAND_LIVE}</span>
+        </div>
+        <nav className="l-nav-links">
+          <a href="#how-it-works">How it works</a>
+          <a href="#features">Features</a>
+          <a href="#compare">Compare</a>
+          <a href="#whitelist">Whitelist</a>
+          {!LANDING_ONLY && <Link href="/live">Discover</Link>}
+        </nav>
+        {isAuthenticated ? (
+          <a href="#whitelist" className="l-nav-cta" style={{ textDecoration: 'none' }}>
+            Whitelisted ✓
+          </a>
+        ) : (
+          <button type="button" className="l-nav-cta" onClick={startFree}>
+            Join whitelist
+          </button>
+        )}
       </motion.header>
 
-      <section className="landing-hero">
-        <div className="landing-hero-bg" />
-        <div className="bento-grid landing-hero-grid">
-          <motion.div
-            className="span-8"
-            style={{ y: heroY, opacity }}
-            initial={{ opacity: 0, x: -40 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, ease: 'easeOut' }}
-          >
-            <span className="landing-eyebrow">LiveFi · Whitelist open</span>
-            <h1 style={{ fontSize: 'clamp(44px, 7vw, 92px)', marginBottom: 20, marginTop: 12 }}>
-              Don&apos;t just tip.
-              <br />
-              <span style={{ color: 'var(--accent-green)' }}>Back live talent early.</span>
-            </h1>
-            <p style={{ fontSize: 'clamp(17px, 2vw, 21px)', color: 'var(--text-muted)', maxWidth: 580, marginBottom: 12, lineHeight: 1.55 }}>
-              {BRAND} is a live streaming platform where your support fills a creator&apos;s vault — locked until they graduate.
-              Early believers can <strong style={{ color: 'var(--accent-green)' }}>10×</strong> when a channel graduates.
-              Balances stay private; vault bars move in 10% steps.
-            </p>
-            <p style={{ fontSize: 14, color: 'var(--text-muted)', marginBottom: 32 }}>
-              <span className="mono" style={{ color: 'var(--accent-green)' }}>80%</span> to creator now ·{' '}
-              <span className="mono" style={{ color: 'var(--accent-green)' }}>20%</span> to vault · vested until graduation
-            </p>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14 }}>
-              {isAuthenticated ? (
-                <a
-                  href="#whitelist"
-                  className="btn btn-outline"
-                  style={{ fontSize: 17, padding: '16px 32px', textDecoration: 'none' }}
-                >
+      {/* ── Hero ─────────────────────────────────────────────── */}
+      <section className="l-hero">
+        <div className="l-hero-glow" />
+        <div className="l-hero-grid-bg" />
+        <motion.div
+          className="l-hero-content"
+          initial={{ opacity: 0, y: 40 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: 0.15 }}
+        >
+          <div className="l-hero-badge">LiveFi · Whitelist open</div>
+          <h1>
+            Don&apos;t just tip.
+            <br />
+            <span className="l-accent">Back live talent early.</span>
+          </h1>
+          <p className="l-hero-sub">
+            {BRAND} is a live streaming platform where your support fills a creator&apos;s vault — locked until they graduate.
+            Early believers earn real upside. Balances stay private; vault bars move in 10% steps.
+          </p>
+          <div className="l-hero-actions">
+            {isAuthenticated ? (
+              <>
+                <a href="#whitelist" className="l-btn-outline" style={{ textDecoration: 'none' }}>
                   Whitelisted ✓
                 </a>
-              ) : (
-                <button
-                  type="button"
-                  className="btn btn-primary"
-                  style={{ fontSize: 17, padding: '16px 32px' }}
-                  onClick={startFree}
-                >
-                  Join whitelist
-                </button>
-              )}
-              {!LANDING_ONLY && (
-                <Link href="/live" className="btn btn-outline" style={{ fontSize: 17, padding: '16px 32px' }}>
-                  Explore live
-                </Link>
-              )}
+                {!LANDING_ONLY && (
+                  <Link href="/live" className="l-btn-primary">
+                    Open live app →
+                  </Link>
+                )}
+              </>
+            ) : (
+              <button type="button" className="l-btn-primary" onClick={startFree}>
+                Join whitelist →
+              </button>
+            )}
+            {!LANDING_ONLY && !isAuthenticated && (
+              <Link href="/live" className="l-btn-outline">
+                Explore live
+              </Link>
+            )}
+          </div>
+
+          <div className="l-hero-stats">
+            <div>
+              <div className="l-hero-stat-num">50/50</div>
+              <div className="l-hero-stat-label">Transparent tip split</div>
             </div>
-          </motion.div>
-          <motion.div
-            className="span-4"
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.15 }}
-          >
-            <VaultPreview />
-          </motion.div>
-        </div>
-      </section>
-
-      <ProblemStrip />
-
-      <div id="vault">
-        <VaultMechanics />
-      </div>
-
-      <section className="landing-section">
-        <motion.div
-          variants={staggerContainer}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: '-80px' }}
-          className="bento-grid"
-        >
-          <motion.div variants={fadeUp} className="span-4 glass-panel" style={{ padding: 36 }}>
-            <h3 style={{ fontSize: 22, marginBottom: 12 }}>Live-first</h3>
-            <p style={{ color: 'var(--text-muted)', lineHeight: 1.6, margin: 0 }}>
-              Built for real-time streams — chat, gifts, battles, and vault momentum while the show is on.
-              Not a feed of static posts.
-            </p>
-          </motion.div>
-          <motion.div variants={fadeUp} className="span-4 glass-panel" style={{ padding: 36 }}>
-            <h3 style={{ fontSize: 22, marginBottom: 12 }}>Privacy by design</h3>
-            <p style={{ color: 'var(--text-muted)', lineHeight: 1.6, margin: 0 }}>
-              Holdings and curve math stay hidden. You only see vault milestones — enough FOMO, zero doxxing.
-            </p>
-          </motion.div>
-          <motion.div variants={fadeUp} className="span-4 glass-panel" style={{ padding: 36 }}>
-            <h3 style={{ fontSize: 22, marginBottom: 12 }}>On-platform only</h3>
-            <p style={{ color: 'var(--text-muted)', lineHeight: 1.6, margin: 0 }}>
-              Pre-graduation shares cannot leave {BRAND}. After graduation, trade inside the app — not a free-for-all export.
-            </p>
-          </motion.div>
+            <div>
+              <div className="l-hero-stat-num">5 ETH</div>
+              <div className="l-hero-stat-label">Graduation threshold</div>
+            </div>
+            <div>
+              <div className="l-hero-stat-num">10×</div>
+              <div className="l-hero-stat-label">Early backer potential</div>
+            </div>
+          </div>
         </motion.div>
       </section>
 
+      {/* ── Demo Flow (Trace-inspired) ───────────────────────── */}
+      <DemoFlow />
+
+      {/* ── Features Grid ────────────────────────────────────── */}
+      <Features />
+
+      {/* ── Comparison Table ──────────────────────────────────── */}
+      <ComparisonTable />
+
+      {/* ── Audience Split ────────────────────────────────────── */}
       <AudienceSplit />
 
-      <div id="bind">
-        <BindAgentSection />
-      </div>
-
-      <PostGradFeatures />
-      <DifferentiatorStrip />
-
-      <section className="landing-section landing-whitelist-section">
+      {/* ── Whitelist Signup ──────────────────────────────────── */}
+      <section id="whitelist" style={{ padding: '40px 24px', display: 'flex', justifyContent: 'center' }}>
         <WhitelistSignup />
       </section>
 
+      {/* ── Final CTA ─────────────────────────────────────────── */}
       <FinalCTA onStart={startFree} isWhitelisted={isAuthenticated} />
 
-      <footer className="landing-footer">
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10, justifyContent: 'center', marginBottom: 12 }}>
+      {/* ── Footer ────────────────────────────────────────────── */}
+      <footer className="l-footer">
+        <div className="l-footer-brand">
           <BrandLogo size={28} />
-          <span style={{ fontWeight: 800 }}>{BRAND_LIVE}</span>
+          <span>{BRAND_LIVE}</span>
         </div>
-        <p style={{ color: 'var(--text-muted)', fontSize: 14, margin: '0 0 20px' }}>
-          Don&apos;t just tip, invest. Own a piece of the creators you back early.{' '}
-          <a href="#whitelist" style={{ color: 'var(--accent-green)', fontWeight: 600 }}>
-            {isAuthenticated ? "You're whitelisted" : 'Join whitelist'}
-          </a>
+        <p>
+          Don&apos;t just tip, invest. Own a piece of the creators you back early.
         </p>
-        <div className="landing-footer-socials">
-          <a href={KIN_O_TWITTER_URL} target="_blank" rel="noopener noreferrer">
-            X
-          </a>
-          <span className="landing-footer-socials-divider" aria-hidden="true">
-            ·
-          </span>
-          <a href={KIN_O_TELEGRAM_URL} target="_blank" rel="noopener noreferrer">
-            Telegram
-          </a>
+        <div className="l-footer-links">
+          <a href={KIN_O_TWITTER_URL} target="_blank" rel="noopener noreferrer">X</a>
+          <span className="l-footer-divider" aria-hidden="true">·</span>
+          <a href={KIN_O_TELEGRAM_URL} target="_blank" rel="noopener noreferrer">Telegram</a>
         </div>
       </footer>
     </div>
