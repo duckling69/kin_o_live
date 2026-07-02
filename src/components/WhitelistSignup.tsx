@@ -9,7 +9,7 @@ export default function WhitelistSignup() {
 
   return (
     <div id="whitelist" className="glass-panel whitelist-panel">
-      <h4 className="whitelist-panel-title">Whitelist — 150 spots</h4>
+      <h4 className="whitelist-panel-title">Whitelist — 250 spots</h4>
 
       {authenticated ? (
         <>

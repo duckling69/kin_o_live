@@ -178,7 +178,7 @@ function FinalCTA({ onStart, isWhitelisted }: { onStart: () => void; isWhitelist
         viewport={{ once: true }}
         transition={{ duration: 0.6 }}
       >
-        <h2>150 whitelist spots</h2>
+        <h2>250 whitelist spots</h2>
         <p>
           Early supporters get first access to the live beta, vault positions, and graduation upside.
           Don&apos;t miss the window.

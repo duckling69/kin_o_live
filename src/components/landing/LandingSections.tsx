@@ -280,7 +280,7 @@ export function FinalCTA({
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
       >
-        <h2 style={{ fontSize: 36, marginBottom: 28 }}>Whitelist — 150 spots</h2>
+        <h2 style={{ fontSize: 36, marginBottom: 28 }}>Whitelist — 250 spots</h2>
         <div style={{ display: 'flex', gap: 16, justifyContent: 'center', flexWrap: 'wrap' }}>
           {isWhitelisted ? (
             <a
