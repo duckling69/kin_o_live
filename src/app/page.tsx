@@ -34,6 +34,25 @@ function BrandLogo({ size = 36 }: { size?: number }) {
   );
 }
 
+function OrynthBadge() {
+  return (
+    <a
+      href="https://orynth.dev/projects/kin-o"
+      target="_blank"
+      rel="noopener noreferrer"
+      className="l-orynth-badge"
+      aria-label="Featured on Orynth"
+    >
+      <img
+        src="https://orynth.dev/api/badge/kin-o?theme=dark&style=default"
+        alt="Featured on Orynth"
+        width={260}
+        height={80}
+      />
+    </a>
+  );
+}
+
 /* ─── FEATURES ──────────────────────────────────────────────── */
 function Features() {
   const items = [
@@ -231,7 +250,10 @@ export default function LandingPage() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: 0.15 }}
         >
-          <div className="l-hero-badge">LiveFi · Whitelist open</div>
+          <div className="l-hero-badges">
+            <div className="l-hero-badge">LiveFi · Whitelist open</div>
+            <OrynthBadge />
+          </div>
           <h1>
             Don&apos;t just tip.
             <br />
@@ -315,16 +337,6 @@ export default function LandingPage() {
           <a href={KIN_O_TWITTER_URL} target="_blank" rel="noopener noreferrer">X</a>
           <span className="l-footer-divider" aria-hidden="true">·</span>
           <a href={KIN_O_TELEGRAM_URL} target="_blank" rel="noopener noreferrer">Telegram</a>
-        </div>
-        <div className="l-footer-badge">
-          <a href="https://orynth.dev/projects/kin-o" target="_blank" rel="noopener noreferrer">
-            <img
-              src="https://orynth.dev/api/badge/kin-o?theme=dark&style=default"
-              alt="Featured on Orynth"
-              width={260}
-              height={80}
-            />
-          </a>
         </div>
       </footer>
     </div>

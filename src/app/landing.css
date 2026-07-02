@@ -74,13 +74,31 @@
   -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 70%);
 }
 .l-hero-content { position: relative; z-index: 2; max-width: 900px; }
+.l-hero-badges {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+  gap: 14px; margin-bottom: 32px;
+}
 .l-hero-badge {
   display: inline-flex; align-items: center; gap: 8px;
   font-family: var(--l-mono); font-size: 11px; font-weight: 600;
   color: var(--l-lime); text-transform: uppercase; letter-spacing: 0.15em;
   padding: 8px 20px; border-radius: 100px;
   border: 1px solid rgba(204,255,0,0.2); background: rgba(204,255,0,0.05);
-  margin-bottom: 32px;
+}
+.l-orynth-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 6px 14px; border-radius: 100px;
+  border: 1px solid var(--l-border-h); background: rgba(255,255,255,0.04);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.35);
+  transition: transform 0.25s var(--l-ease), border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.l-orynth-badge:hover {
+  transform: translateY(-2px);
+  border-color: rgba(204,255,0,0.35);
+  box-shadow: 0 12px 40px rgba(204,255,0,0.12);
+}
+.l-orynth-badge img {
+  display: block; width: 220px; height: auto;
 }
 .l-hero-badge::before {
   content: ''; width: 6px; height: 6px; border-radius: 50%;
@@ -417,15 +435,6 @@
 }
 .l-footer-links a:hover { color: var(--l-lime); background: var(--l-lime-dim); }
 .l-footer-divider { color: rgba(255,255,255,0.15); user-select: none; }
-.l-footer-badge {
-  display: flex; justify-content: center; margin-top: 28px;
-}
-.l-footer-badge a {
-  display: inline-flex; border-radius: 12px; overflow: hidden;
-  transition: transform 0.2s ease, opacity 0.2s ease;
-}
-.l-footer-badge a:hover { transform: translateY(-2px); opacity: 0.92; }
-.l-footer-badge img { display: block; max-width: 100%; height: auto; }
 
 /* ─── SECTION LABEL ─────────────────────────────────────────── */
 .l-label {
@@ -469,4 +478,6 @@
   .l-hero h1 { font-size: 40px; }
   .l-hero-sub { font-size: 15px; }
   .l-btn-primary, .l-btn-outline { padding: 14px 28px; font-size: 14px; }
+  .l-hero-badges { flex-direction: column; gap: 12px; }
+  .l-orynth-badge img { width: 200px; }
 }
