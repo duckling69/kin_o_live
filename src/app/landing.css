@@ -417,6 +417,15 @@
 }
 .l-footer-links a:hover { color: var(--l-lime); background: var(--l-lime-dim); }
 .l-footer-divider { color: rgba(255,255,255,0.15); user-select: none; }
+.l-footer-badge {
+  display: flex; justify-content: center; margin-top: 28px;
+}
+.l-footer-badge a {
+  display: inline-flex; border-radius: 12px; overflow: hidden;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+.l-footer-badge a:hover { transform: translateY(-2px); opacity: 0.92; }
+.l-footer-badge img { display: block; max-width: 100%; height: auto; }
 
 /* ─── SECTION LABEL ─────────────────────────────────────────── */
 .l-label {

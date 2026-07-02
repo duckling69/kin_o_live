@@ -316,6 +316,16 @@ export default function LandingPage() {
           <span className="l-footer-divider" aria-hidden="true">·</span>
           <a href={KIN_O_TELEGRAM_URL} target="_blank" rel="noopener noreferrer">Telegram</a>
         </div>
+        <div className="l-footer-badge">
+          <a href="https://orynth.dev/projects/kin-o" target="_blank" rel="noopener noreferrer">
+            <img
+              src="https://orynth.dev/api/badge/kin-o?theme=dark&style=default"
+              alt="Featured on Orynth"
+              width={260}
+              height={80}
+            />
+          </a>
+        </div>
       </footer>
     </div>
   );
