@@ -166,6 +166,118 @@ function AudienceSplit() {
   );
 }
 
+
+/* ─── ROADMAP ───────────────────────────────────────────────── */
+function Roadmap() {
+  const phases = [
+    {
+      number: '01',
+      status: 'Built',
+      title: 'Working MVP',
+      desc: 'Live streaming, real-time chat, streamer profiles, tipping, vault progress, whitelist onboarding, and an early sponsorship workflow.',
+    },
+    {
+      number: '02',
+      status: 'Now',
+      title: 'Private beta',
+      desc: 'Onboard the first streamer cohort, validate the viewer experience, test the 50/50 tip and subscription split, and run native brand campaigns.',
+    },
+    {
+      number: '03',
+      status: 'Next',
+      title: 'Vault participation',
+      desc: 'Launch yield-bearing streamer vaults, direct viewer positions from tips and subscriptions, activity points, raffles, and live prediction markets.',
+    },
+    {
+      number: '04',
+      status: 'Planned',
+      title: 'Graduation',
+      desc: 'Introduce activity-based graduation, pre-graduation snapshots, tiered whitelist windows, and six or twelve-month streamer tokens.',
+    },
+    {
+      number: '05',
+      status: 'Planned',
+      title: 'Post-graduation economy',
+      desc: 'Activate token-gated access, brand-funded buybacks during the token period, periodic streamer allocation releases, and burn-to-claim settlement at the end.',
+    },
+  ];
+
+  return (
+    <section className="l-roadmap" id="roadmap">
+      <div className="l-roadmap-header">
+        <span className="l-label">Execution roadmap</span>
+        <h2>From working MVP to a live streamer economy</h2>
+        <p>Milestones move forward when the product and community are ready—not because a date looks good on a slide.</p>
+      </div>
+      <motion.div
+        className="l-roadmap-list"
+        variants={stagger}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: '-60px' }}
+      >
+        {phases.map((phase) => (
+          <motion.article key={phase.number} className="l-roadmap-item" variants={fadeUp}>
+            <div className="l-roadmap-number">{phase.number}</div>
+            <div className="l-roadmap-copy">
+              <div className="l-roadmap-meta">
+                <span>{phase.status}</span>
+              </div>
+              <h3>{phase.title}</h3>
+              <p>{phase.desc}</p>
+            </div>
+          </motion.article>
+        ))}
+      </motion.div>
+    </section>
+  );
+}
+
+/* ─── FOUNDER ───────────────────────────────────────────────── */
+function Founder() {
+  return (
+    <section className="l-founder" id="founder">
+      <motion.div
+        className="l-founder-card"
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: '-80px' }}
+        transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+      >
+        <div className="l-founder-identity">
+          <div className="l-founder-monogram" aria-hidden="true">VJ</div>
+          <div>
+            <span className="l-label">Founder</span>
+            <h2>Vivek Jha</h2>
+            <p className="l-founder-role">Solo founder · Full-stack and blockchain engineer</p>
+          </div>
+        </div>
+        <div className="l-founder-story">
+          <p>
+            Vivek is building kin-o from a belief that streaming should create value for the streamer
+            and the people supporting them—not only the platform in between.
+          </p>
+          <p>
+            He studied Mathematical Computation at NIT Rourkela and has worked across full-stack,
+            on-chain, prediction-market, and agent infrastructure. Before kin-o, he helped build core
+            systems at CRSHMARKET during its pre-revenue stage and contributed as the company raised
+            more than $800K in five months. He has also shipped infrastructure used by 50K+ users
+            across YieldOS and staker.fun and has won four hackathons.
+          </p>
+          <a
+            href="https://github.com/duckling69"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="l-founder-link"
+          >
+            GitHub ↗
+          </a>
+        </div>
+      </motion.div>
+    </section>
+  );
+}
+
 /* ─── FINAL CTA ─────────────────────────────────────────────── */
 function FinalCTA({ onStart, isWhitelisted }: { onStart: () => void; isWhitelisted?: boolean }) {
   return (
@@ -226,6 +338,8 @@ export default function LandingPage() {
           <a href="#how-it-works">How it works</a>
           <a href="#features">Features</a>
           <a href="#compare">Compare</a>
+          <a href="#roadmap">Roadmap</a>
+          <a href="#founder">Founder</a>
           <a href="#whitelist">Whitelist</a>
           {!LANDING_ONLY && <Link href="/live">Discover</Link>}
         </nav>
@@ -315,6 +429,12 @@ export default function LandingPage() {
 
       {/* ── Audience Split ────────────────────────────────────── */}
       <AudienceSplit />
+
+      {/* ── Roadmap ─────────────────────────────────────────── */}
+      <Roadmap />
+
+      {/* ── Founder ─────────────────────────────────────────── */}
+      <Founder />
 
       {/* ── Whitelist Signup ──────────────────────────────────── */}
       <section id="whitelist" style={{ padding: '40px 24px', display: 'flex', justifyContent: 'center' }}>
