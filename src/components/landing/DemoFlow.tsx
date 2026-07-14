@@ -13,9 +13,9 @@ function MockStreamScreen() {
     if (!inView) return;
     const chat = [
       { name: 'alex_v', msg: 'this stream is insane 🔥' },
-      { name: 'maya.eth', msg: 'just backed 0.05 ETH — vault moving!' },
-      { name: 'cryptokid', msg: 'LFG graduation soon' },
-      { name: 'jade_w', msg: 'early supporters eating good' },
+      { name: 'maya', msg: 'just supported — vault moving!' },
+      { name: 'cryptokid', msg: 'community milestone getting close' },
+      { name: 'jade_w', msg: 'love the supporter rewards' },
       { name: 'streamer_fan', msg: 'chat is on fire tonight' },
     ];
     let i = 0;
@@ -104,23 +104,21 @@ function MockVaultScreen() {
           <div className="l-mock-split">
             <div className="l-mock-split-card">
               <div className="val">50%</div>
-              <div className="lab">Creator gets</div>
+              <div className="lab">Streamer gets</div>
             </div>
             <div className="l-mock-split-card">
               <div className="val">50%</div>
-              <div className="lab">Vault reserve</div>
+              <div className="lab">Streamer vault</div>
             </div>
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12, color: 'var(--l-text3)' }}>
-              <span>Total reserve</span>
-              <span style={{ fontFamily: 'var(--l-mono)', color: 'var(--l-lime)' }}>
-                {(progress * 0.065).toFixed(2)} ETH
-              </span>
+              <span>Vault momentum</span>
+              <span style={{ fontFamily: 'var(--l-mono)', color: 'var(--l-lime)' }}>Growing</span>
             </div>
             <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12, color: 'var(--l-text3)' }}>
-              <span>Graduation at</span>
-              <span style={{ fontFamily: 'var(--l-mono)' }}>5.00 ETH</span>
+              <span>Next community unlock</span>
+              <span style={{ fontFamily: 'var(--l-mono)' }}>Live drop</span>
             </div>
           </div>
         </div>
@@ -129,8 +127,8 @@ function MockVaultScreen() {
   );
 }
 
-/* ─── Mock Bind Screen ──────────────────────────────────────── */
-function MockBindScreen() {
+/* ─── Mock Campaign Screen ──────────────────────────────────── */
+function MockCampaignScreen() {
   const [step, setStep] = useState(0);
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: '-100px' });
@@ -158,25 +156,25 @@ function MockBindScreen() {
         <div className="l-demo-screen-dot" />
         <div className="l-demo-screen-dot" />
         <span style={{ marginLeft: 'auto', fontSize: 10, color: 'var(--l-text3)', fontFamily: 'var(--l-mono)' }}>
-          bind agent
+          kin-o campaigns
         </span>
       </div>
       <div className="l-demo-screen-body">
-        <div className="l-mock-bind">
-          <div className="l-mock-bind-header">
-            <div className="l-mock-bind-icon">⚡</div>
+        <div className="l-mock-campaign">
+          <div className="l-mock-campaign-header">
+            <div className="l-mock-campaign-icon">⚡</div>
             <div>
-              <div className="l-mock-bind-title">Bind Agent</div>
-              <div className="l-mock-bind-sub">Live sponsorship engine</div>
+              <div className="l-mock-campaign-title">AI-assisted match</div>
+              <div className="l-mock-campaign-sub">Native sponsorship workflow</div>
             </div>
           </div>
-          <div className="l-mock-bind-steps">
+          <div className="l-mock-campaign-steps">
             {steps.map((s, i) => (
               <div
                 key={s}
-                className={`l-mock-bind-step ${i <= step ? 'l-mock-bind-step--done' : ''}`}
+                className={`l-mock-campaign-step ${i <= step ? 'l-mock-campaign-step--done' : ''}`}
               >
-                <div className="l-mock-bind-check">{i <= step ? '✓' : ''}</div>
+                <div className="l-mock-campaign-check">{i <= step ? '✓' : ''}</div>
                 <span>{s}</span>
               </div>
             ))}
@@ -205,20 +203,20 @@ export default function DemoFlow() {
     {
       num: '01',
       title: 'Watch & support live',
-      desc: 'Discover live streams, chat with the community, and support creators you believe in. No wallet needed to start watching — sign up with Google or email.',
+      desc: 'Discover live streams, chat with the community, and support streamers you believe in. No wallet knowledge is needed to start watching—sign up with Google or email.',
       visual: <MockStreamScreen />,
     },
     {
       num: '02',
-      title: 'Tips build the vault',
-      desc: 'Every tip splits 50/50 on-chain: half goes directly to the creator, half fills their vault. Your early support is tracked and vested inside the platform.',
+      title: 'Support builds the vault',
+      desc: 'Tips and subscriptions follow transparent 50/50 routing: half goes to the streamer and half to the streamer vault. Genuine activity can earn recognition and community rewards.',
       visual: <MockVaultScreen />,
     },
     {
       num: '03',
-      title: 'Brands meet creators live',
-      desc: 'The Bind Agent matches brands to streamers during broadcasts, negotiates deals, verifies proof-of-performance with HLS analysis, and settles transparently on Sepolia.',
-      visual: <MockBindScreen />,
+      title: 'Brands meet streamer communities',
+      desc: 'AI-assisted sponsorship matching helps relevant brands and streamers coordinate campaigns, activate live moments, verify delivery, and support transparent settlement.',
+      visual: <MockCampaignScreen />,
     },
   ];
 
@@ -226,8 +224,8 @@ export default function DemoFlow() {
     <section className="l-demo" id="how-it-works">
       <div className="l-demo-header">
         <span className="l-label">How it works</span>
-        <h2>From first watch to vault graduation</h2>
-        <p>Three steps. No hidden mechanics. Every ETH move is visible on Sepolia.</p>
+        <h2>From first watch to shared momentum</h2>
+        <p>Three clear steps. Streaming stays front and center while settlement technology works in the background.</p>
       </div>
 
       <div className="l-demo-timeline">
