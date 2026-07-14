@@ -4,6 +4,7 @@ import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { motion, type Variants } from 'framer-motion';
+import { Github, Linkedin, Mail } from 'lucide-react';
 import { useKino } from '../components/KinoProvider';
 import DemoFlow from '../components/landing/DemoFlow';
 import WhitelistSignup from '../components/WhitelistSignup';
@@ -204,31 +205,72 @@ function Roadmap() {
 
   return (
     <section className="l-roadmap" id="roadmap">
-      <div className="l-roadmap-header">
-        <span className="l-label">Execution roadmap</span>
-        <h2>From working MVP to a live streamer economy</h2>
-        <p>Milestones move forward when the product and community are ready—not because a date looks good on a slide.</p>
-      </div>
+      <div className="l-roadmap-orb l-roadmap-orb--one" aria-hidden="true" />
+      <div className="l-roadmap-orb l-roadmap-orb--two" aria-hidden="true" />
       <motion.div
-        className="l-roadmap-list"
-        variants={stagger}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, margin: '-60px' }}
+        className="l-roadmap-header"
+        initial={{ opacity: 0, y: 28 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: '-80px' }}
+        transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
       >
-        {phases.map((phase) => (
-          <motion.article key={phase.number} className="l-roadmap-item" variants={fadeUp}>
-            <div className="l-roadmap-number">{phase.number}</div>
-            <div className="l-roadmap-copy">
-              <div className="l-roadmap-meta">
-                <span>{phase.status}</span>
-              </div>
-              <h3>{phase.title}</h3>
-              <p>{phase.desc}</p>
-            </div>
-          </motion.article>
-        ))}
+        <span className="l-label">Execution roadmap</span>
+        <h2>Watch the platform<br /><span>come alive.</span></h2>
+        <p>Milestones move when the product and community are ready—not because a date looks good on a slide.</p>
       </motion.div>
+
+      <div className="l-roadmap-stage">
+        <div className="l-roadmap-rail" aria-hidden="true" />
+        <motion.div
+          className="l-roadmap-progress"
+          aria-hidden="true"
+          initial={{ scaleY: 0 }}
+          whileInView={{ scaleY: 1 }}
+          viewport={{ once: true, margin: '-120px' }}
+          transition={{ duration: 1.8, ease: [0.16, 1, 0.3, 1] }}
+        />
+        <motion.div
+          className="l-roadmap-list"
+          variants={stagger}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: '-80px' }}
+        >
+          {phases.map((phase, index) => {
+            const isCurrent = phase.status === 'Now';
+            const statusClass = phase.status.toLowerCase();
+            return (
+              <motion.article
+                key={phase.number}
+                className={`l-roadmap-item${isCurrent ? ' l-roadmap-item--active' : ''}`}
+                variants={fadeUp}
+                whileHover={{ x: 8 }}
+                transition={{ duration: 0.3 }}
+              >
+                <div className="l-roadmap-node">
+                  {isCurrent && (
+                    <motion.span
+                      className="l-roadmap-pulse"
+                      animate={{ scale: [1, 1.9], opacity: [0.7, 0] }}
+                      transition={{ duration: 1.8, repeat: Infinity, ease: 'easeOut' }}
+                    />
+                  )}
+                  <span>{phase.number}</span>
+                </div>
+                <div className="l-roadmap-card">
+                  <div className="l-roadmap-card-top">
+                    <span className={`l-roadmap-status l-roadmap-status--${statusClass}`}>{phase.status}</span>
+                    <span className="l-roadmap-milestone">Milestone {index + 1}</span>
+                  </div>
+                  <h3>{phase.title}</h3>
+                  <p>{phase.desc}</p>
+                  <span className="l-roadmap-card-number" aria-hidden="true">{phase.number}</span>
+                </div>
+              </motion.article>
+            );
+          })}
+        </motion.div>
+      </div>
     </section>
   );
 }
@@ -245,7 +287,16 @@ function Founder() {
         transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
       >
         <div className="l-founder-identity">
-          <div className="l-founder-monogram" aria-hidden="true">VJ</div>
+          <div className="l-founder-photo-wrap">
+            <img
+              className="l-founder-photo"
+              src="https://avatars.githubusercontent.com/u/85884487?s=400&u=c9d78e59daccb34b9e18063aa5c9a8260c8052c1&v=4"
+              alt="Vivek Jha, founder of kin-o"
+              width={132}
+              height={132}
+            />
+            <span className="l-founder-photo-status" aria-hidden="true" />
+          </div>
           <div>
             <span className="l-label">Founder</span>
             <h2>Vivek Jha</h2>
@@ -264,52 +315,30 @@ function Founder() {
             more than $800K in five months. He has also shipped infrastructure used by 50K+ users
             across YieldOS and staker.fun and has won four hackathons.
           </p>
-          <a
-            href="https://github.com/duckling69"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="l-founder-link"
-          >
-            GitHub ↗
-          </a>
-        </div>
-      </motion.div>
-    </section>
-  );
-}
-
-/* ─── FINAL CTA ─────────────────────────────────────────────── */
-function FinalCTA({ onStart, isWhitelisted }: { onStart: () => void; isWhitelisted?: boolean }) {
-  return (
-    <section className="l-cta">
-      <div className="l-cta-glow" />
-      <motion.div
-        className="l-cta-content"
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6 }}
-      >
-        <h2>250 whitelist spots</h2>
-        <p>
-          Early supporters get first access to the live beta, vault positions, and graduation upside.
-          Don&apos;t miss the window.
-        </p>
-        <div className="l-cta-actions">
-          {isWhitelisted ? (
-            <a href="#whitelist" className="l-btn-outline" style={{ textDecoration: 'none' }}>
-              Whitelisted ✓
+          <div className="l-founder-links" aria-label="Vivek Jha contact links">
+            <a
+              href="https://github.com/duckling69"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="l-founder-link"
+            >
+              <Github size={17} strokeWidth={2} aria-hidden="true" />
+              <span>GitHub</span>
             </a>
-          ) : (
-            <button type="button" className="l-btn-primary" onClick={onStart}>
-              Join whitelist
-            </button>
-          )}
-          {!LANDING_ONLY && (
-            <Link href="/live" className="l-btn-outline">
-              Enter app
-            </Link>
-          )}
+            <a
+              href="https://www.linkedin.com/in/vivek-jha-17000918b/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="l-founder-link"
+            >
+              <Linkedin size={17} strokeWidth={2} aria-hidden="true" />
+              <span>LinkedIn</span>
+            </a>
+            <a href="mailto:vivekjha@kin-o.live" className="l-founder-link l-founder-link--mail">
+              <Mail size={17} strokeWidth={2} aria-hidden="true" />
+              <span>vivekjha@kin-o.live</span>
+            </a>
+          </div>
         </div>
       </motion.div>
     </section>
@@ -440,9 +469,6 @@ export default function LandingPage() {
       <section id="whitelist" style={{ padding: '40px 24px', display: 'flex', justifyContent: 'center' }}>
         <WhitelistSignup />
       </section>
-
-      {/* ── Final CTA ─────────────────────────────────────────── */}
-      <FinalCTA onStart={startFree} isWhitelisted={isAuthenticated} />
 
       {/* ── Footer ────────────────────────────────────────────── */}
       <footer className="l-footer">
