@@ -44,6 +44,8 @@ The roadmap is milestone-based. Timing will follow product validation, legal rev
 Before kin-o, Vivek helped build core systems at CRSHMARKET during its pre-revenue stage and contributed as the company raised more than $800K in five months. He has also shipped infrastructure used by 50K+ users across YieldOS and staker.fun and has won four hackathons.
 
 - GitHub: https://github.com/duckling69
+- LinkedIn: https://www.linkedin.com/in/vivek-jha-17000918b/
+- Business email: vivekjha@kin-o.live
 - Website: https://www.kin-o.live/
 - X: https://x.com/kin_o_live
 
