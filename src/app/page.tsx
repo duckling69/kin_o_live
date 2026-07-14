@@ -73,18 +73,18 @@ function OrynthBadge() {
 /* ─── FEATURES ──────────────────────────────────────────────── */
 function Features() {
   const items = [
-    { icon: '📡', title: 'Live-first', desc: 'Built for real-time streams — chat, gifts, vault momentum, and sponsor overlays while the show is on.' },
-    { icon: '🔒', title: 'Privacy by design', desc: 'Holdings and curve math stay hidden. You see vault milestones only — enough FOMO, zero doxxing.' },
-    { icon: '⚡', title: 'Instant 50/50 split', desc: 'Every tip transparently splits: 50% to creator now, 50% to vault. No hidden platform take.' },
-    { icon: '🎓', title: 'Graduation unlocks', desc: 'Vault hits threshold → transfers enable, gated streams unlock, in-app trading begins.' },
-    { icon: '🤖', title: 'Bind Agent', desc: 'AI-powered sponsorship engine matches brands to streamers live, verifies proof, settles on Sepolia.' },
-    { icon: '🏦', title: 'On-platform only', desc: 'Pre-graduation tokens can\'t leave. After graduation, trade inside the app — not a free-for-all export.' },
+    { icon: '📡', title: 'Streaming-first', desc: 'Real-time streams, chat, support, vault momentum, and sponsor moments designed as one live experience.' },
+    { icon: '🔒', title: 'Private by default', desc: 'Personal balances and activity stay private. Supporters see clear community milestones without exposing individual accounts.' },
+    { icon: '⚡', title: 'Transparent 50/50 routing', desc: 'Tips and subscriptions route 50% to the streamer and 50% to the streamer vault, with no hidden platform cut.' },
+    { icon: '🎯', title: 'Milestone-based growth', desc: 'Vault, streamer activity, and community quality must develop before advanced community programs are introduced.' },
+    { icon: '🤖', title: 'AI-assisted sponsorships', desc: 'kin-o helps match brands with relevant streamers, coordinate live campaigns, verify delivery, and support transparent settlement.' },
+    { icon: '🎁', title: 'Community participation', desc: 'Meaningful activity can unlock status, access, live drops, campaign rewards, and a voice in streamer communities.' },
   ];
   return (
     <section className="l-features" id="features">
       <div className="l-features-header">
         <span className="l-label">Platform pillars</span>
-        <h2>Everything a live creator needs</h2>
+        <h2>Everything a live streamer needs</h2>
         <p>Stream, earn, grow — with transparent economics and live brand deals.</p>
       </div>
       <motion.div
@@ -106,83 +106,37 @@ function Features() {
   );
 }
 
-/* ─── COMPARISON TABLE ──────────────────────────────────────── */
-function ComparisonTable() {
-  const rows = [
-    ['Fan upside from tips', 'None', 'Vault + vested returns'],
-    ['Tip transparency', 'Opaque platform cut', '50/50 on-chain split'],
-    ['Brand deals', 'Weeks, off-platform', 'Live AI match & settle'],
-    ['Token trading', 'Instant dump', 'Locked until graduation'],
-    ['Identity', 'Platform-owned', 'Privy wallet + token'],
-  ];
-  return (
-    <section className="l-compare" id="compare">
-      <div className="l-compare-header">
-        <span className="l-label">Why switch</span>
-        <h2>Not another tipping app</h2>
-      </div>
-      <motion.div
-        className="l-compare-table"
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6 }}
-      >
-        <div className="l-compare-row l-compare-row--head">
-          <div className="l-compare-cell l-compare-cell--head">Feature</div>
-          <div className="l-compare-cell l-compare-cell--head">Kick / Twitch</div>
-          <div className="l-compare-cell l-compare-cell--head">{BRAND}</div>
-        </div>
-        {rows.map(([feature, old, kino]) => (
-          <div key={feature} className="l-compare-row">
-            <div className="l-compare-cell l-compare-cell--feature">{feature}</div>
-            <div className="l-compare-cell">{old}</div>
-            <div className="l-compare-cell l-compare-cell--kino">{kino}</div>
-          </div>
-        ))}
-      </motion.div>
-    </section>
-  );
-}
-
 /* ─── AUDIENCE SPLIT ────────────────────────────────────────── */
 function AudienceSplit() {
   return (
     <section className="l-audience">
       <div className="l-audience-header">
         <span className="l-label">Built for both sides</span>
-        <h2>Fans and creators win together</h2>
+        <h2>Supporters and streamers grow together</h2>
       </div>
-      <motion.div
-        className="l-audience-grid"
-        variants={stagger}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, margin: '-60px' }}
-      >
+      <motion.div className="l-audience-grid" variants={stagger} initial="hidden" whileInView="visible" viewport={{ once: true, margin: '-60px' }}>
         <motion.div className="l-audience-card" variants={fadeUp}>
-          <h3>For fans</h3>
+          <h3>For supporters</h3>
           <ul className="l-audience-list">
-            <li>Back talent at 200 viewers, not 2M — real early-backer upside</li>
-            <li>Holdings stay private; public bars show vault momentum only</li>
-            <li>After graduation: gated streams, chat priority, in-app trade</li>
-            <li>No wallet required to watch — sign up with Google or email</li>
+            <li>Discover rising streamers and take part before their communities become crowded</li>
+            <li>Earn recognition through genuine activity, support, and participation in live campaigns</li>
+            <li>Unlock community status, access, live drops, and supporter rewards as programs develop</li>
+            <li>Start watching with Google or email—no wallet knowledge required</li>
           </ul>
         </motion.div>
         <motion.div className="l-audience-card" variants={fadeUp}>
-          <h3>For creators</h3>
+          <h3>For streamers</h3>
           <ul className="l-audience-list">
-            <li>50% of tips paid out instantly — 50% compounds your channel vault</li>
-            <li>Graduation unlocks pro dashboard + public/private stream switch</li>
-            <li>Bind Agent negotiates brand deals live, verifies proof, settles on Sepolia</li>
-            <li>Post-grad: token-gated streams, trading readiness, revenue windows</li>
+            <li>Tips and subscriptions follow transparent 50/50 routing between payout and vault</li>
+            <li>Use vault yield for live drops, quests, and community engagement</li>
+            <li>Find relevant brand opportunities through AI-assisted sponsorship matching</li>
+            <li>Build toward advanced programs through consistent streaming and community quality</li>
           </ul>
         </motion.div>
       </motion.div>
     </section>
   );
 }
-
 
 /* ─── ROADMAP ───────────────────────────────────────────────── */
 function Roadmap() {
@@ -197,25 +151,25 @@ function Roadmap() {
       number: '02',
       status: 'Now',
       title: 'Private beta',
-      desc: 'Onboard the first streamer cohort, validate the viewer experience, test the 50/50 tip and subscription split, and run native brand campaigns.',
+      desc: 'Onboard the first streamer cohort, refine the supporter experience, test transparent 50/50 routing, and run native brand campaign pilots.',
     },
     {
       number: '03',
       status: 'Next',
       title: 'Vault participation',
-      desc: 'Launch yield-bearing streamer vaults, direct viewer positions from tips and subscriptions, activity points, raffles, and live prediction markets.',
+      desc: 'Launch yield-bearing streamer vaults, recognize meaningful supporter activity, and use vault yield for live drops, quests, and community rewards.',
     },
     {
       number: '04',
       status: 'Planned',
-      title: 'Graduation',
-      desc: 'Introduce activity-based graduation, pre-graduation snapshots, tiered whitelist windows, and six or twelve-month streamer tokens.',
+      title: 'Streamer readiness',
+      desc: 'Evaluate vault health, consistent streaming, supporter retention, and community quality before introducing advanced programs.',
     },
     {
       number: '05',
       status: 'Planned',
-      title: 'Post-graduation economy',
-      desc: 'Activate token-gated access, brand-funded buybacks during the token period, periodic streamer allocation releases, and burn-to-claim settlement at the end.',
+      title: 'Community programs',
+      desc: 'Expand gated access, sponsor-funded drops, community voting, and time-boxed streamer programs only after legal, security, and beta review.',
     },
   ];
 
@@ -382,7 +336,6 @@ export default function LandingPage() {
         <nav className="l-nav-links">
           <a href="#how-it-works">How it works</a>
           <a href="#features">Features</a>
-          <a href="#compare">Compare</a>
           <a href="#roadmap">Roadmap</a>
           <a href="#founder">Founder</a>
           <a href="#whitelist">Whitelist</a>
@@ -419,8 +372,8 @@ export default function LandingPage() {
             <span className="l-accent">Back live talent early.</span>
           </h1>
           <p className="l-hero-sub">
-            {BRAND} is a live streaming platform where your support fills a creator&apos;s vault — locked until they graduate.
-            Early believers earn real upside. Balances stay private; vault bars move in 10% steps.
+            {BRAND} is a streaming-first platform where supporters help streamers grow through transparent vaults,
+            meaningful community participation, and native brand campaigns.
           </p>
           <div className="l-hero-actions">
             {isAuthenticated ? (
@@ -449,15 +402,15 @@ export default function LandingPage() {
           <div className="l-hero-stats">
             <div>
               <div className="l-hero-stat-num">50/50</div>
-              <div className="l-hero-stat-label">Transparent tip split</div>
+              <div className="l-hero-stat-label">Transparent support routing</div>
             </div>
             <div>
-              <div className="l-hero-stat-num">5 ETH</div>
-              <div className="l-hero-stat-label">Graduation threshold</div>
+              <div className="l-hero-stat-num">Live</div>
+              <div className="l-hero-stat-label">Native brand campaigns</div>
             </div>
             <div>
-              <div className="l-hero-stat-num">10×</div>
-              <div className="l-hero-stat-label">Early backer potential</div>
+              <div className="l-hero-stat-num">Private</div>
+              <div className="l-hero-stat-label">Participation by default</div>
             </div>
           </div>
         </motion.div>
@@ -468,9 +421,6 @@ export default function LandingPage() {
 
       {/* ── Features Grid ────────────────────────────────────── */}
       <Features />
-
-      {/* ── Comparison Table ──────────────────────────────────── */}
-      <ComparisonTable />
 
       {/* ── Audience Split ────────────────────────────────────── */}
       <AudienceSplit />
@@ -493,7 +443,7 @@ export default function LandingPage() {
           <span>{BRAND_LIVE}</span>
         </div>
         <p>
-          Don&apos;t just tip, invest. Own a piece of the creators you back early.
+          Live streaming where streamers, supporters, and brands grow together.
         </p>
         <div className="l-footer-links">
           <a href={KIN_O_TWITTER_URL} target="_blank" rel="noopener noreferrer">X</a>
