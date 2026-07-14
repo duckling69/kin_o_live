@@ -1,17 +1,17 @@
 # kin-o
 
-kin-o is a live streaming platform where viewers can back streamers, participate in the value created as they grow, and join native brand-sponsored experiences on the same platform.
+kin-o is a live streaming platform where viewers can back streamers, take part in their communities as they grow, and join native brand-sponsored experiences on the same platform.
 
 ## What kin-o changes
 
 Traditional streaming treats support as a one-way transaction. kin-o connects streamer growth, viewer participation, and brand sponsorships in one value loop.
 
 - Tips and subscriptions split 50/50: half goes directly to the streamer and half enters the streamer vault.
-- Tips and subscriptions create direct viewer positions; other meaningful activity contributes points.
+- Meaningful supporter activity can earn recognition, access, points, and community rewards.
 - Vault capital earns yield that streamers can use for quests and community rewards.
 - Brands can match with streamers from live signals and fund sponsorships or live drops directly on the platform.
-- Raffles and prediction markets create additional ways for viewers to participate.
-- Streamer vaults graduate only after meeting vault, streamer activity, and viewer activity requirements.
+- Live drops, quests, and community voting create additional ways for supporters to participate.
+- Advanced programs are introduced only after vault health, streamer activity, community quality, legal, and security review.
 
 ## Roadmap
 
@@ -25,17 +25,17 @@ Onboard the first streamer cohort, validate the viewer journey, test the 50/50 s
 
 ### 03 — Vault participation
 
-Launch yield-bearing streamer vaults, direct positions from tips and subscriptions, activity points, raffles, and prediction markets.
+Launch yield-bearing streamer vaults, recognize meaningful supporter activity, and use vault yield for live drops, quests, and community rewards.
 
-### 04 — Graduation
+### 04 — Streamer readiness
 
-Introduce activity-based graduation, pre-graduation snapshots, tiered whitelist windows, and six or twelve-month streamer tokens.
+Evaluate vault health, consistent streaming, supporter retention, and community quality before introducing advanced programs.
 
-### 05 — Post-graduation economy
+### 05 — Community programs
 
-Activate token-gated access, brand-funded buybacks during the token period, periodic streamer allocation releases, and burn-to-claim settlement at the end.
+Expand gated access, sponsor-funded drops, community voting, and time-boxed streamer programs only after legal, security, and beta review.
 
-The roadmap is milestone-based. Timing will follow product validation, legal review, security work, and community readiness.
+The roadmap is milestone-based. Timing and final mechanics will follow beta evidence, legal review, security work, and community readiness.
 
 ## Founder
 
