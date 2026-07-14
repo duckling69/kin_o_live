@@ -443,6 +443,157 @@
   margin-bottom: 12px; display: block;
 }
 
+
+/* ─── ROADMAP ───────────────────────────────────────────────── */
+.l-roadmap {
+  padding: 120px 24px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.l-roadmap-header {
+  max-width: 720px;
+  margin-bottom: 56px;
+}
+.l-roadmap-header h2 {
+  font-family: var(--l-heading);
+  font-size: clamp(32px, 5vw, 52px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  margin-bottom: 16px;
+}
+.l-roadmap-header p {
+  color: var(--l-text2);
+  font-size: 16px;
+  line-height: 1.7;
+}
+.l-roadmap-list {
+  border-top: 1px solid var(--l-border);
+}
+.l-roadmap-item {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 28px;
+  padding: 34px 0;
+  border-bottom: 1px solid var(--l-border);
+}
+.l-roadmap-number {
+  font-family: var(--l-mono);
+  color: var(--l-text3);
+  font-size: 14px;
+  padding-top: 4px;
+}
+.l-roadmap-copy {
+  display: grid;
+  grid-template-columns: minmax(180px, 0.55fr) 1fr;
+  column-gap: 40px;
+  align-items: start;
+}
+.l-roadmap-meta {
+  grid-column: 1;
+  font-family: var(--l-mono);
+  color: var(--l-lime);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.l-roadmap-meta span {
+  display: inline-flex;
+  padding: 5px 9px;
+  border: 1px solid rgba(204,255,0,0.18);
+  border-radius: 100px;
+  background: var(--l-lime-dim);
+}
+.l-roadmap-copy h3 {
+  grid-column: 1;
+  font-family: var(--l-heading);
+  font-size: 22px;
+  letter-spacing: -0.02em;
+}
+.l-roadmap-copy p {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  color: var(--l-text2);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* ─── FOUNDER ───────────────────────────────────────────────── */
+.l-founder {
+  padding: 80px 24px 120px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.l-founder-card {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 72px;
+  padding: 56px;
+  border: 1px solid var(--l-border);
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at 0 0, rgba(204,255,0,0.08), transparent 42%),
+    var(--l-surface);
+}
+.l-founder-identity {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+}
+.l-founder-monogram {
+  width: 72px;
+  height: 72px;
+  border-radius: 20px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: var(--l-lime);
+  color: #000;
+  font-family: var(--l-heading);
+  font-size: 24px;
+  font-weight: 800;
+}
+.l-founder-identity h2 {
+  font-family: var(--l-heading);
+  font-size: clamp(30px, 4vw, 44px);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  margin-bottom: 12px;
+}
+.l-founder-role {
+  color: var(--l-text2);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.l-founder-story {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+.l-founder-story p {
+  color: var(--l-text2);
+  font-size: 15px;
+  line-height: 1.75;
+}
+.l-founder-link {
+  color: #000;
+  background: var(--l-lime);
+  padding: 10px 18px;
+  border-radius: 100px;
+  font-family: var(--l-heading);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.2s var(--l-ease), box-shadow 0.2s ease;
+}
+.l-founder-link:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px var(--l-lime-glow);
+}
+
 /* ─── KEYFRAMES ─────────────────────────────────────────────── */
 @keyframes l-pulse {
   0%, 100% { opacity: 1; transform: scale(1); }
@@ -471,6 +622,10 @@
   .l-compare-row--head { display: none; }
   .l-compare-cell { padding: 14px 20px; }
   .l-audience-grid { grid-template-columns: 1fr; }
+  .l-roadmap-item { grid-template-columns: 52px 1fr; gap: 16px; }
+  .l-roadmap-copy { grid-template-columns: 1fr; }
+  .l-roadmap-copy p { grid-column: 1; grid-row: auto; margin-top: 12px; }
+  .l-founder-card { grid-template-columns: 1fr; gap: 36px; padding: 36px 28px; }
   .l-cta-content { padding: 40px 24px; }
 }
 
@@ -480,4 +635,7 @@
   .l-btn-primary, .l-btn-outline { padding: 14px 28px; font-size: 14px; }
   .l-hero-badges { flex-direction: column; gap: 12px; }
   .l-orynth-badge img { width: 200px; }
+  .l-founder-identity { flex-direction: column; }
+  .l-roadmap { padding-top: 88px; padding-bottom: 88px; }
+  .l-founder { padding-bottom: 88px; }
 }
