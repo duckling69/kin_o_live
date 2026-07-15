@@ -239,7 +239,7 @@ export function KinoProvider({ children }: { children: React.ReactNode }) {
           return {
             type: 'BUY' as const,
             symbol,
-            amount: Number(e.args.tokensBought.toString()),
+            amount: e.args.tokensBought.toString(),
             priceEth: Number(formatEther(e.args.tokenCost + e.args.tipAmount)).toFixed(6),
             buyer: `${e.args.sender.slice(0, 6)}...${e.args.sender.slice(-4)}`,
             timestamp: block?.timestamp || Date.now() / 1000,
@@ -302,7 +302,6 @@ export function KinoProvider({ children }: { children: React.ReactNode }) {
         toast.success(`Sent ${tipEth} ETH tip!`, { id: 'tx' });
       }
       await refreshCreators();
-      return true;
     } catch (err: any) {
       console.error(err);
       toast.error(err.code === 'ACTION_REJECTED' ? 'Cancelled' : 'Transaction failed', { id: 'tx' });

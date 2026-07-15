@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState, useRef } from 'react';
-import { motion, useInView } from 'framer-motion';
+import { motion, useInView, type Variants } from 'framer-motion';
 
 /* ─── Mock Stream Screen ────────────────────────────────────── */
 function MockStreamScreen() {
@@ -186,7 +186,7 @@ function MockCampaignScreen() {
 }
 
 /* ─── Main Demo Flow Component ──────────────────────────────── */
-const fadeUp = {
+const fadeUp: Variants = {
   hidden: { opacity: 0, y: 40 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] } },
 };
