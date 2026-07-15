@@ -138,6 +138,49 @@ function AudienceSplit() {
   );
 }
 
+/* ─── KIN SIGNAL ─────────────────────────────────────────────── */
+function KinSignalPreview() {
+  return (
+    <section className="l-signal-preview" id="kin-signal">
+      <div className="l-signal-preview__visual" aria-hidden="true">
+        <div className="l-signal-preview__ring l-signal-preview__ring--one"><span /></div>
+        <div className="l-signal-preview__ring l-signal-preview__ring--two"><span /></div>
+        <motion.div
+          className="l-signal-preview__core"
+          animate={{ y: [0, -12, 0], rotateY: [-8, 10, -8] }}
+          transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
+        >
+          <span>$</span>
+          <strong>KIN</strong>
+        </motion.div>
+        <div className="l-signal-preview__floor" />
+      </div>
+      <motion.div
+        className="l-signal-preview__copy"
+        initial={{ opacity: 0, y: 26 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: '-80px' }}
+        transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+      >
+        <span className="l-label">New · pre-beta utility</span>
+        <h2>Signal what<br />kin-o builds next.</h2>
+        <p>
+          KIN Signal lets the Solana community use signed, no-transfer votes to help prioritize
+          beta features, streamer cohorts, and experiments. Influence is capped; tokens are not burned.
+        </p>
+        <div className="l-signal-preview__facts">
+          <span>Signed wallet message</span>
+          <span>Capped vote weight</span>
+          <span>Advisory during beta</span>
+        </div>
+        <Link href="/signal" className="l-btn-primary l-signal-preview__cta">
+          Explore KIN Signal →
+        </Link>
+      </motion.div>
+    </section>
+  );
+}
+
 /* ─── ROADMAP ───────────────────────────────────────────────── */
 function Roadmap() {
   const phases = [
@@ -338,6 +381,7 @@ export default function LandingPage() {
           <a href="#features">Features</a>
           <a href="#roadmap">Roadmap</a>
           <a href="#founder">Founder</a>
+          <Link href="/signal">KIN Signal</Link>
           <a href="#whitelist">Whitelist</a>
           {!LANDING_ONLY && <Link href="/live">Discover</Link>}
         </nav>
@@ -397,6 +441,9 @@ export default function LandingPage() {
                 Explore live
               </Link>
             )}
+            <Link href="/signal" className="l-btn-outline">
+              KIN Signal
+            </Link>
           </div>
 
           <div className="l-hero-stats">
@@ -425,6 +472,9 @@ export default function LandingPage() {
       {/* ── Audience Split ────────────────────────────────────── */}
       <AudienceSplit />
 
+      {/* ── Solana community advisory layer ───────────────────── */}
+      <KinSignalPreview />
+
       {/* ── Roadmap ─────────────────────────────────────────── */}
       <Roadmap />
 
@@ -446,6 +496,8 @@ export default function LandingPage() {
           Live streaming where streamers, supporters, and brands grow together.
         </p>
         <div className="l-footer-links">
+          <Link href="/signal">KIN Signal</Link>
+          <span className="l-footer-divider" aria-hidden="true">·</span>
           <a href={KIN_O_TWITTER_URL} target="_blank" rel="noopener noreferrer">X</a>
           <span className="l-footer-divider" aria-hidden="true">·</span>
           <a href={KIN_O_TELEGRAM_URL} target="_blank" rel="noopener noreferrer">Telegram</a>

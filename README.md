@@ -13,6 +13,19 @@ Traditional streaming treats support as a one-way transaction. kin-o connects st
 - Live drops, quests, and community voting create additional ways for supporters to participate.
 - Advanced programs are introduced only after vault health, streamer activity, community quality, legal, and security review.
 
+## KIN Signal
+
+`/signal` is the first pre-beta utility for the independent Solana community token `$KIN`.
+
+- Connects to an injected Solana wallet and reads the configured mint balance.
+- Uses a wallet-signed message; voting never requests a token transfer or routine burn.
+- Re-checks eligibility server-side before recording the vote.
+- Applies capped square-root weighting so balances do not create linear control.
+- Treats private-beta results as advisory; the founder retains final product and safety decisions.
+- Stores challenges and votes in Firestore through the Cloud Run service in `services/signal-api`.
+
+`$KIN` is not the official kin-o platform token and does not provide equity, revenue share, or promised returns.
+
 ## Roadmap
 
 ### 01 — Working MVP
@@ -61,3 +74,15 @@ npm run dev
 ```
 
 Open http://localhost:3000.
+
+For the local KIN Signal API:
+
+```bash
+cd services/signal-api
+npm install
+USE_IN_MEMORY_STORE=true npm run dev
+```
+
+Set `NEXT_PUBLIC_SIGNAL_API_URL=http://localhost:8080` in `.env.local`.
+
+Production Google Cloud setup is documented in [`docs/GOOGLE_CLOUD_SIGNAL.md`](docs/GOOGLE_CLOUD_SIGNAL.md).

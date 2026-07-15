@@ -6,10 +6,18 @@ import './globals.css';
 import './kino.css';
 
 export const metadata: Metadata = {
-  title: "kin-o.live — Don't just tip. Invest in live talent.",
+  title: "kin-o — live streaming where communities grow together",
   description:
-    "Live streaming where fans back creators early. Tips split 50/50 between the streamer and vault, tokens vest until graduation, then unlock gated streams and in-app trading.",
+    "A streaming-first platform for streamers, supporters, transparent vault participation, community experiences, and native brand campaigns.",
   icons: { icon: '/logo.png', apple: '/logo.png' },
+  metadataBase: new URL('https://kin-o.live'),
+  openGraph: {
+    title: 'kin-o — live streaming where communities grow together',
+    description: 'Streaming, supporter participation, transparent vaults, and native brand campaigns in one live experience.',
+    url: 'https://kin-o.live',
+    siteName: 'kin-o',
+    type: 'website',
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
