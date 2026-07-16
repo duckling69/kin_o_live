@@ -270,7 +270,7 @@ function Founder() {
           <div>
             <span className="l-label">Founder</span>
             <h2>Vivek Jha</h2>
-            <p className="l-founder-role">Solo founder · Full-stack and blockchain engineer</p>
+            <p className="l-founder-role">Founder · Full-stack and blockchain engineer</p>
           </div>
         </div>
         <div className="l-founder-story">
