@@ -346,7 +346,6 @@ export default function LandingPage() {
         >
           <div className="l-hero-badges">
             <div className="l-hero-badge">LiveFi · Whitelist open</div>
-            <OrynthBadge />
           </div>
           <h1>
             Don&apos;t just tip.
