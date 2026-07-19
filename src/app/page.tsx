@@ -51,24 +51,6 @@ function BrandLogo({ size = 36 }: { size?: number }) {
   );
 }
 
-function OrynthBadge() {
-  return (
-    <a
-      href="https://orynth.dev/projects/kin-o"
-      target="_blank"
-      rel="noopener noreferrer"
-      className="l-orynth-badge"
-      aria-label="Featured on Orynth"
-    >
-      <img
-        src="https://orynth.dev/api/badge/kin-o?theme=dark&style=default"
-        alt="Featured on Orynth"
-        width={260}
-        height={80}
-      />
-    </a>
-  );
-}
 
 /* ─── FEATURES ──────────────────────────────────────────────── */
 function Features() {
