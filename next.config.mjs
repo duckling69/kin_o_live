@@ -4,6 +4,7 @@ const nextConfig = {
   swcMinify: false,
   eslint: { ignoreDuringBuilds: true },
   typescript: { ignoreBuildErrors: true },
+  transpilePackages: ['three', '@react-three/fiber', '@react-three/drei'],
 
   webpack: (config, { isServer }) => {
     // Privy pulls in optional Farcaster and Solana deps that don't exist here.

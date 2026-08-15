@@ -12,6 +12,8 @@
   "dependencies": {
     "@farcaster/mini-app-solana": "^1.1.3",
     "@privy-io/react-auth": "^3.28.0",
+    "@react-three/drei": "^9.121.4",
+    "@react-three/fiber": "^8.17.14",
     "ethers": "^6.16.0",
     "framer-motion": "^12.40.0",
     "hls.js": "^1.6.16",
@@ -21,6 +23,7 @@
     "react-dom": "^18.3.1",
     "react-hot-toast": "^2.4.1",
     "recharts": "^3.8.1",
+    "three": "^0.170.0",
     "viem": "^2.52.0",
     "wagmi": "^3.6.16"
   },
@@ -29,6 +32,7 @@
     "@types/node": "^20",
     "@types/react": "^18.3.3",
     "@types/react-dom": "^18.3.0",
+    "@types/three": "^0.170.0",
     "eslint": "^8",
     "eslint-config-next": "^14.2.3",
     "tailwindcss": "^4",
